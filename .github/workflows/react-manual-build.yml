@@ -1,0 +1,35 @@
+name: React Manual Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: "Node.js version to use"
+        required: true
+        default: "18"
+
+jobs:
+  manual-build:
+    name: Manually Build React App
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version }}
+          cache: 'npm'
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # Step 4: Build React app
+      - name: Build React app
+        run: npm run build
+
